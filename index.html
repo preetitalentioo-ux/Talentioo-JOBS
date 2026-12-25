@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,8 +16,8 @@
     .nav button { border: 1px solid #eab308; background: transparent; color: #fff; padding: 9px 15px; border-radius: 8px; cursor: pointer; font-weight: 700; }
     .nav button.active { background: #eab308; color: #2b0d54; }
     .hero { background: #3b1273; color: #fff; padding: 28px 22px; text-align: center; }
-    .hero h1 { font-size: 28px; margin-bottom: 8px; }
-    .hero p { color: #ede9fe; margin-bottom: 16px; }
+    .hero h1 { font-size: 26px; margin-bottom: 8px; }
+    .hero p { color: #ede9fe; margin-bottom: 16px; font-size: 15px; }
     .search { max-width: 620px; margin: 0 auto; display: flex; gap: 8px; flex-wrap: wrap; }
     .search input { flex: 1; min-width: 210px; padding: 11px 14px; border-radius: 8px; border: none; font-size: 15px; }
     .search button { background: #eab308; color: #2b0d54; border: none; padding: 11px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
@@ -36,7 +36,7 @@
     .btn-purple { flex: 1; background: #3b1273; color: #fff; border: none; padding: 10px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; }
     .btn-wa { flex: 1; background: #15803d; color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 8px; font-weight: 700; text-align: center; font-size: 14px; }
     .box { max-width: 680px; margin: 0 auto; background: #fff; border: 1px solid #ddd6fe; border-top: 4px solid #eab308; border-radius: 12px; padding: 24px; }
-    .box h2 { color: #2b0d54; margin-bottom: 14px; }
+    .box h2 { color: #2b0d54; margin-bottom: 14px; font-size: 20px; }
     label { display: block; font-size: 13px; font-weight: 700; color: #2b0d54; margin-top: 12px; margin-bottom: 4px; }
     input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
     .submit { width: 100%; margin-top: 16px; background: #2b0d54; color: #fde047; border: none; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; }
@@ -53,20 +53,20 @@
         <div class="sub">Recruitment &amp; Training Solutions | Pan-India</div>
       </div>
       <div class="nav">
-        <button class="active" data-tab="jobsPanel">Jobs</button>
-        <button data-tab="applyPanel">Apply</button>
-        <button data-tab="postPanel">Post a Job</button>
+        <button class="active" data-tab="jobsPanel">Jobs (नौकरियाँ)</button>
+        <button data-tab="applyPanel">Apply (आवेदन करें)</button>
+        <button data-tab="postPanel">Post a Job (जॉब डालें)</button>
       </div>
     </div>
   </header>
 
   <section class="hero">
     <div class="wrap">
-      <h1>अपने शहर और अपनी पसंद का काम खोजें</h1>
-      <p>सभी के लिए खुला, नए लोग, ऑफ़िस व सेल्स, और फ़ील्ड व डिलीवरी — हर अनुभव का स्वागत है।</p>
+      <h1>Find the Right Job in Your City (अपने शहर में सही काम खोजें)</h1>
+      <p>Freshers, Office &amp; Sales, Customer Support, and Field Staff — All Experience Levels Welcome.</p>
       <div class="search">
-        <input id="searchBox" type="text" placeholder="शहर या काम खोजें (जैसे: Pune, Sales, Telecaller)..." />
-        <button type="button" id="searchBtn">खोजें</button>
+        <input id="searchBox" type="text" placeholder="Search city or job (e.g. Pune, Sales, Telecaller)..." />
+        <button type="button" id="searchBtn">Search (खोजें)</button>
       </div>
     </div>
   </section>
@@ -75,40 +75,40 @@
     <div class="wrap">
       <section id="jobsPanel" class="panel active">
         <div class="cats" id="catBar">
-          <button class="active" data-cat="all">सभी के लिए खुला</button>
-          <button data-cat="नए लोग / शुरुआत करने वाले">नए लोग / शुरुआत करने वाले</button>
-          <button data-cat="ऑफ़िस, सेल्स और कस्टमर सपोर्ट">ऑफ़िस, सेल्स और कस्टमर सपोर्ट</button>
-          <button data-cat="फ़ील्ड, डिलीवरी और कामकाजी स्टाफ़">फ़ील्ड, डिलीवरी और कामकाजी स्टाफ़</button>
+          <button class="active" data-cat="all">All Jobs (सभी जॉब्स)</button>
+          <button data-cat="Freshers">Freshers / Beginners (नए लोग)</button>
+          <button data-cat="Office">Office, Sales &amp; Support (ऑफ़िस और सेल्स)</button>
+          <button data-cat="Field">Field, Delivery &amp; Staff (फ़ील्ड और डिलीवरी)</button>
         </div>
         <div class="grid" id="jobsGrid"></div>
       </section>
 
       <section id="applyPanel" class="panel">
         <div class="box">
-          <h2>Candidate Enrollment &amp; Apply</h2>
+          <h2>Apply for a Job (नौकरी के लिए फ़ॉर्म भरें)</h2>
           <form id="applyForm">
-            <label>Role / Job Title</label>
-            <input name="jobTitle" id="applyRole" required placeholder="जैसे: फ़ील्ड सेल्स / टेलीकॉलर" />
-            <label>Full Name</label>
-            <input name="name" required />
-            <label>Phone / WhatsApp</label>
-            <input name="phone" required placeholder="10 अंकों का नंबर" />
-            <label>City</label>
-            <input name="city" required placeholder="पुणे / फ़रीदाबाद / जयपुर" />
-            <label>काम की श्रेणी</label>
+            <label>Job Role (कौन सी जॉब?)</label>
+            <input name="jobTitle" id="applyRole" required placeholder="e.g. Field Sales / Telecaller / Back Office" />
+            <label>Full Name (पूरा नाम)</label>
+            <input name="name" required placeholder="Enter your name" />
+            <label>Phone / WhatsApp (मोबाइल नंबर)</label>
+            <input name="phone" required placeholder="10-digit mobile number" />
+            <label>City (शहर)</label>
+            <input name="city" required placeholder="Pune / Faridabad / Delhi / Jaipur" />
+            <label>Job Category (काम की श्रेणी)</label>
             <select name="category">
-              <option value="सभी के लिए खुला">सभी के लिए खुला</option>
-              <option value="नए लोग / शुरुआत करने वाले">नए लोग / शुरुआत करने वाले</option>
-              <option value="ऑफ़िस, सेल्स और कस्टमर सपोर्ट">ऑफ़िस, सेल्स और कस्टमर सपोर्ट</option>
-              <option value="फ़ील्ड, डिलीवरी और कामकाजी स्टाफ़">फ़ील्ड, डिलीवरी और कामकाजी स्टाफ़</option>
+              <option value="All Jobs (Open for Everyone)">Open for Everyone (सभी के लिए खुला)</option>
+              <option value="Freshers / Beginners">Freshers / Beginners (नए लोग)</option>
+              <option value="Office, Sales & Support">Office, Sales &amp; Support (ऑफ़िस और सेल्स)</option>
+              <option value="Field, Delivery & Staff">Field, Delivery &amp; Staff (फ़ील्ड और डिलीवरी)</option>
             </select>
-            <label>Experience (खाली छोड़ सकते हैं)</label>
-            <input name="experience" placeholder="शुरुआती / 1 साल / 3 साल" />
+            <label>Experience (अनुभव — Optional)</label>
+            <input name="experience" placeholder="Fresher / 1 year / 3 years (can leave blank)" />
             <label>Email (Optional)</label>
-            <input name="email" type="email" />
+            <input name="email" type="email" placeholder="example@gmail.com" />
             <label>Resume Link (Optional)</label>
-            <input name="resumeLink" placeholder="Google Drive लिंक" />
-            <button class="submit" type="submit">Submit Application</button>
+            <input name="resumeLink" placeholder="Google Drive link" />
+            <button class="submit" type="submit">Submit Application (फ़ॉर्म जमा करें)</button>
           </form>
           <div class="msg" id="applyMsg"></div>
         </div>
@@ -116,21 +116,21 @@
 
       <section id="postPanel" class="panel">
         <div class="box">
-          <h2>Post a Job</h2>
+          <h2>Post a Job (कंपनी के लिए जॉब पोस्ट करें)</h2>
           <form id="postForm">
-            <label>Company Name</label>
+            <label>Company Name (कंपनी का नाम)</label>
             <input name="company" required />
-            <label>Job Title</label>
+            <label>Job Title (जॉब का नाम)</label>
             <input name="title" required />
-            <label>City &amp; Area</label>
+            <label>City &amp; Area (शहर और इलाका)</label>
             <input name="location" required />
-            <label>Salary</label>
-            <input name="salary" placeholder="जैसे: Rs. 15,000 - Rs. 25,000" />
-            <label>Contact WhatsApp</label>
+            <label>Salary (सैलरी)</label>
+            <input name="salary" placeholder="e.g. Rs. 15,000 - Rs. 25,000" />
+            <label>Contact WhatsApp (WhatsApp नंबर)</label>
             <input name="contact" value="917620814059" />
-            <label>Details</label>
-            <textarea name="details" rows="3"></textarea>
-            <button class="submit" type="submit">Submit for Approval</button>
+            <label>Job Details (काम की जानकारी)</label>
+            <textarea name="details" rows="3" placeholder="Timing, weekly off, skills..."></textarea>
+            <button class="submit" type="submit">Submit for Approval (मंजूरी के लिए भेजें)</button>
           </form>
           <div class="msg" id="postMsg"></div>
         </div>
@@ -139,83 +139,13 @@
   </main>
 
   <footer>
-    Talentioo | <a href="https://www.talentioo.in" target="_blank" rel="noopener">www.talentioo.in</a> | WhatsApp: 917620814059
+    Talentioo | <a href="https://www.talentioo.in" target="_blank" rel="noopener">www.talentioo.in</a> | WhatsApp: +91 76208 14059
   </footer>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOuXphUprBDPRRZEIM65fnN3lySgxIpfBntPNjjqbD3ctWiOjioHb9BEdzlTwZ9bMSog/exec";
     const WA_DEFAULT = "917620814059";
     const JOBS = [
-      { title: "फ़ील्ड सेल्स एक्ज़ीक्यूटिव", company: "Talentioo Mandate", city: "पुणे / हड़पसर", salary: "Rs. 18,000 - 28,000", cat: "फ़ील्ड, डिलीवरी और कामकाजी स्टाफ़", wa: WA_DEFAULT },
-      { title: "टेलीकॉलर एवं इनसाइड सेल्स", company: "Talentioo Mandate", city: "फ़रीदाबाद / NCR", salary: "Rs. 14,000 - 22,000", cat: "ऑफ़िस, सेल्स और कस्टमर सपोर्ट", wa: WA_DEFAULT },
-      { title: "बैक ऑफ़िस व डेटा एंट्री", company: "Talentioo Mandate", city: "पुणे", salary: "Rs. 15,000 - 20,000", cat: "नए लोग / शुरुआत करने वाले", wa: WA_DEFAULT },
-      { title: "कस्टमर सपोर्ट एक्ज़ीक्यूटिव", company: "Talentioo Mandate", city: "Pan-India", salary: "Rs. 16,000 - 24,000", cat: "सभी के लिए खुला", wa: WA_DEFAULT }
-    ];
-    let activeCat = "all";
-
-    function openTab(id) {
-      document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
-      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === id));
-    }
-    document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => openTab(b.dataset.tab)));
-
-    document.querySelectorAll("#catBar button").forEach(b => {
-      b.addEventListener("click", () => {
-        document.querySelectorAll("#catBar button").forEach(x => x.classList.remove("active"));
-        b.classList.add("active");
-        activeCat = b.dataset.cat;
-        drawJobs();
-      });
-    });
-
-    function drawJobs() {
-      const q = document.getElementById("searchBox").value.trim().toLowerCase();
-      const list = JOBS.filter(j => {
-        const okCat = activeCat === "all" || j.cat === activeCat;
-        const okQ = !q || (j.title + " " + j.city + " " + j.cat).toLowerCase().includes(q);
-        return okCat && okQ;
-      });
-      const grid = document.getElementById("jobsGrid");
-      grid.innerHTML = list.length ? list.map(j => {
-        const txt = encodeURIComponent("Hi Talentioo, I want to apply for " + j.title + " (" + j.city + ")");
-        return '<div class="card"><span class="tag">' + j.cat + '</span><div class="title">' + j.title + '</div><div class="meta">Company: ' + j.company + '<br>City: ' + j.city + '<br>Salary: ' + j.salary + '</div><div class="actions"><button class="btn-purple" onclick="fillApply(\'' + j.title.replace(/'/g, "") + '\')">Apply Form</button><a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + j.wa + '?text=' + txt + '">WhatsApp</a></div></div>';
-      }).join("") : '<div class="card">इस खोज के लिए अभी कोई नौकरी नहीं मिली।</div>';
-    }
-
-    window.fillApply = function(role) {
-      document.getElementById("applyRole").value = role;
-      openTab("applyPanel");
-    };
-
-    document.getElementById("searchBox").addEventListener("input", drawJobs);
-    document.getElementById("searchBtn").addEventListener("click", drawJobs);
-    drawJobs();
-
-    async function sendData(payload, msgId, text) {
-      const el = document.getElementById(msgId);
-      el.textContent = "Submitting...";
-      try {
-        await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-        el.textContent = text;
-      } catch (e) {
-        el.textContent = "Submitted (check sheet).";
-      }
-    }
-
-    document.getElementById("applyForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const d = Object.fromEntries(new FormData(e.target).entries());
-      if (!d.experience) d.experience = "हर अनुभव / खुला";
-      sendData({ type: "application", ...d }, "applyMsg", "आवेदन जमा हो गया है।");
-      e.target.reset();
-    });
-
-    document.getElementById("postForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const d = Object.fromEntries(new FormData(e.target).entries());
-      sendData({ type: "job", status: "Pending", ...d }, "postMsg", "जॉब मंजूरी के लिए भेज दी गई है।");
-      e.target.reset();
-    });
-  </script>
-</body>
-</html>
+      { title: "Field Sales Executive (फ़ील्ड सेल्स)", company: "Talentioo Mandate", city: "Pune / Hadapsar", salary: "Rs. 18,000 - 28,000 + Incentives", cat: "Field", label: "Field, Delivery & Staff", wa: WA_DEFAULT },
+      { title: "Telecaller / Inside Sales (टेलीकॉलर)", company: "Talentioo Mandate", city: "Faridabad / Delhi NCR", salary: "Rs. 14,000 - 22,000 + Bonus", cat: "Office", label: "Office, Sales & Support", wa: WA_DEFAULT },
+      { title: "Back Office & Data Entry
