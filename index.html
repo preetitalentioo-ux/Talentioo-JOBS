@@ -110,7 +110,7 @@
   <header>
     <div>
       <strong>Talentioo Jobs</strong>
-      <div class="hint">Blue-Collar &bull; Grey-Collar &bull; Freshers &bull; Any Experience Welcome</div>
+      <div class="hint">नए लोग &bull; ऑफ़िस व सेल्स &bull; फ़ील्ड व डिलीवरी &bull; हर अनुभव का स्वागत</div>
     </div>
     <div class="tabs">
       <button class="active" data-tab="jobsTab">Jobs</button>
@@ -128,35 +128,35 @@
       <h3>Candidate Enrollment &amp; Apply</h3>
       <form id="applyForm">
         <label>Role / Job Title</label>
-        <input name="jobTitle" id="applyJobTitle" required placeholder="e.g., Field Sales Executive / Delivery / Back Office" />
+        <input name="jobTitle" id="applyJobTitle" required placeholder="जैसे: फ़ील्ड सेल्स / डिलीवरी / बैक ऑफ़िस" />
 
         <label>Full Name</label>
         <input name="name" required />
 
         <label>Phone / WhatsApp</label>
-        <input name="phone" required placeholder="10-digit number" />
+        <input name="phone" required placeholder="10 अंकों का नंबर" />
 
         <label>City</label>
-        <input name="city" required placeholder="Pune / Faridabad / Jaipur" />
+        <input name="city" required placeholder="पुणे / फ़रीदाबाद / जयपुर" />
 
-        <label>Category</label>
+        <label>काम की श्रेणी</label>
         <select name="category">
-          <option value="Any / Open">Any / Open</option>
-          <option value="Fresher">Fresher</option>
-          <option value="Grey-Collar">Grey-Collar</option>
-          <option value="Blue-Collar">Blue-Collar</option>
+          <option value="सभी के लिए खुला">सभी के लिए खुला</option>
+          <option value="नए लोग / शुरुआत करने वाले">नए लोग / शुरुआत करने वाले</option>
+          <option value="ऑफ़िस, सेल्स और कस्टमर सपोर्ट">ऑफ़िस, सेल्स और कस्टमर सपोर्ट</option>
+          <option value="फ़ील्ड, डिलीवरी और कामकाजी स्टाफ़">फ़ील्ड, डिलीवरी और कामकाजी स्टाफ़</option>
         </select>
 
-        <label>Experience (Any Experience Welcome)</label>
-        <input name="experience" list="expOptions" placeholder="Fresher / 0 yrs / 6 months / 2 yrs / 10+ yrs / Leave blank" />
+        <label>Experience (हर अनुभव का स्वागत)</label>
+        <input name="experience" list="expOptions" placeholder="शुरुआती / 6 महीने / 2 साल / 10+ साल / खाली छोड़ सकते हैं" />
         <datalist id="expOptions">
-          <option value="Fresher / No Experience"></option>
-          <option value="0 - 1 Year"></option>
-          <option value="1 - 3 Years"></option>
-          <option value="3 - 5 Years"></option>
-          <option value="5+ Years / Senior"></option>
+          <option value="शुरुआती / कोई अनुभव नहीं"></option>
+          <option value="0 - 1 साल"></option>
+          <option value="1 - 3 साल"></option>
+          <option value="3 - 5 साल"></option>
+          <option value="5+ साल / सीनियर"></option>
         </datalist>
-        <div class="hint">कोई फ़िल्टर या रिजेक्शन नहीं है — कोई भी अनुभव वाले अप्लाई कर सकते हैं।</div>
+        <div class="hint">कोई फ़िल्टर या रिजेक्शन नहीं है — हर तरह के अनुभव वाले अप्लाई कर सकते हैं।</div>
 
         <label>Email (Optional)</label>
         <input name="email" type="email" />
@@ -182,10 +182,10 @@
         <input name="location" required />
 
         <label>Salary / Stipend</label>
-        <input name="salary" placeholder="e.g., ₹15,000 - ₹22,000 + incentives" />
+        <input name="salary" placeholder="जैसे: ₹15,000 - ₹22,000 + इंसेंटिव" />
 
         <label>Experience Requirement</label>
-        <input name="experienceReq" value="Any Experience Welcome" />
+        <input name="experienceReq" value="हर अनुभव का स्वागत" />
 
         <label>Contact WhatsApp (digits only, optional)</label>
         <input name="contact" placeholder="917620814059" />
@@ -204,8 +204,8 @@
     const DEFAULT_WHATSAPP = "917620814059";
 
     const SAMPLE_JOBS = [
-      { id: "S1", title: "Field Sales Executive (Any Experience)", company: "Talentioo Mandate", location: "Pune / Hadapsar", salary: "₹16k–₹24k + incentives", contact: DEFAULT_WHATSAPP, status: "Sample" },
-      { id: "S2", title: "Telecaller / Inside Sales (Freshers & Experienced)", company: "Talentioo Mandate", location: "Faridabad / NCR", salary: "₹14k–₹20k", contact: DEFAULT_WHATSAPP, status: "Sample" }
+      { id: "S1", title: "फ़ील्ड सेल्स एक्ज़ीक्यूटिव (हर अनुभव)", company: "Talentioo Mandate", location: "पुणे / हड़पसर", salary: "₹16k–₹24k + इंसेंटिव", contact: DEFAULT_WHATSAPP, status: "Sample" },
+      { id: "S2", title: "टेलीकॉलर / इनसाइड सेल्स (नए व अनुभवी)", company: "Talentioo Mandate", location: "फ़रीदाबाद / NCR", salary: "₹14k–₹20k", contact: DEFAULT_WHATSAPP, status: "Sample" }
     ];
 
     document.querySelectorAll(".tabs button").forEach((btn) => {
@@ -280,7 +280,7 @@
       e.preventDefault();
       const data = Object.fromEntries(new FormData(e.target).entries());
       if (!data.experience || !data.experience.trim()) {
-        data.experience = "Any Experience / Open";
+        data.experience = "हर अनुभव / खुला";
       }
       sendPayload(
         { type: "application", ...data },
@@ -291,17 +291,3 @@
     });
 
     document.getElementById("postForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const data = Object.fromEntries(new FormData(e.target).entries());
-      sendPayload(
-        { type: "job", status: "Pending", ...data },
-        document.getElementById("postStatus"),
-        "Job submitted as Pending for your approval."
-      );
-      e.target.reset();
-    });
-
-    loadJobs();
-  </script>
-</body>
-</html>
