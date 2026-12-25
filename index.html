@@ -40,6 +40,9 @@
     .box h2 { color: #1a0624; margin-bottom: 12px; }
     label { display: block; font-size: 13px; font-weight: 700; color: #2c0b3a; margin-top: 12px; margin-bottom: 4px; }
     input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #d8cde0; border-radius: 8px; font-size: 14px; background: #fff; color: #1c1024; }
+    .field-note { font-size: 12px; color: #5d4d68; margin-top: 4px; }
+    .upload-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
+    .upload-link { color: #2c0b3a; font-size: 13px; font-weight: 700; text-decoration: underline; cursor: pointer; background: none; border: none; padding: 0; }
     .submit { width: 100%; margin-top: 16px; background: #1a0624; color: #f6e08a; border: 1.5px solid #d4af37; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; }
     .msg { margin-top: 12px; font-weight: 700; color: #15803d; }
     footer { background: #1a0624; color: #e2d4ea; text-align: center; padding: 20px; font-size: 13px; border-top: 3px solid #d4af37; line-height: 1.7; }
@@ -73,7 +76,7 @@
       <h1>Find the Right Job in Your City (अपने शहर में सही काम खोजें)</h1>
       <p>Freshers, Office &amp; Sales, Customer Support, and Field Staff — All Experience Levels Welcome.</p>
       <div class="search">
-        <input id="searchBox" type="text" placeholder="Search city or job (e.g. Pune, Sales, Telecaller)..." oninput="filterJobs()" />
+        <input id="searchBox" type="text" placeholder="e.g. Field Sales / Pune / Telecaller..." oninput="filterJobs()" />
         <button type="button" onclick="filterJobs()">Search (खोजें)</button>
       </div>
     </div>
@@ -98,24 +101,29 @@
             <label>Job Role (कौन सी जॉब?)</label>
             <input name="jobTitle" id="applyRole" required placeholder="e.g. Field Sales / Telecaller / Back Office" />
             <label>Full Name (पूरा नाम)</label>
-            <input name="name" required />
+            <input name="name" required placeholder="e.g. Rahul Sharma" />
             <label>Phone / WhatsApp (मोबाइल नंबर)</label>
-            <input name="phone" required placeholder="10-digit mobile number" />
+            <input name="phone" required placeholder="e.g. 9876543210" />
             <label>City (शहर)</label>
-            <input name="city" required placeholder="Pune / Faridabad / Delhi / Jaipur" />
+            <input name="city" required placeholder="e.g. Pune / Faridabad / Delhi / Jaipur" />
             <label>Job Category (काम की श्रेणी)</label>
             <select name="category">
-              <option value="All Jobs (Open for Everyone)">Open for Everyone (सभी के लिए खुला)</option>
-              <option value="Freshers / Beginners">Freshers / Beginners (नए लोग)</option>
-              <option value="Office, Sales & Support">Office, Sales &amp; Support (ऑफ़िस और सेल्स)</option>
-              <option value="Field, Delivery & Staff">Field, Delivery &amp; Staff (फ़ील्ड और डिलीवरी)</option>
+              <option value="Open for Everyone">e.g. Open for Everyone</option>
+              <option value="Freshers / Beginners">e.g. Freshers / Beginners</option>
+              <option value="Office, Sales & Support">e.g. Office, Sales &amp; Support</option>
+              <option value="Field, Delivery & Staff">e.g. Field, Delivery &amp; Staff</option>
             </select>
+            <div class="field-note">e.g. Field Sales / Telecaller / Freshers / Back Office</div>
             <label>Experience (अनुभव — Optional)</label>
-            <input name="experience" placeholder="Fresher / 1 year / 3 years" />
+            <input name="experience" placeholder="e.g. Fresher / 1 year / 3 years" />
             <label>Email (Optional)</label>
-            <input name="email" type="email" />
-            <label>Resume Link (Optional)</label>
-            <input name="resumeLink" placeholder="Google Drive link" />
+            <input name="email" type="email" placeholder="e.g. name@example.com" />
+            <label>CV Upload (Optional — Word Document)</label>
+            <div class="upload-row">
+              <button type="button" class="upload-link" onclick="document.getElementById('cvFile').click()">Upload Word CV (.doc / .docx)</button>
+              <input id="cvFile" name="cvFile" type="file" accept=".doc,.docx,.pdf" />
+            </div>
+            <div class="field-note" id="cvNote">Optional — Upload Word document (.doc, .docx) or PDF (max 2 MB)</div>
             <button class="submit" type="submit">Submit Application (फ़ॉर्म जमा करें)</button>
           </form>
           <div class="msg" id="applyMsg"></div>
@@ -127,17 +135,17 @@
           <h2>Post a Job (कंपनी के लिए जॉब पोस्ट करें)</h2>
           <form id="postForm" onsubmit="submitPost(event)">
             <label>Company Name (कंपनी का नाम)</label>
-            <input name="company" required />
+            <input name="company" required placeholder="e.g. Talentioo Partner" />
             <label>Job Title (जॉब का नाम)</label>
-            <input name="title" required />
+            <input name="title" required placeholder="e.g. Field Sales Executive" />
             <label>City &amp; Area (शहर और इलाका)</label>
-            <input name="location" required />
+            <input name="location" required placeholder="e.g. Hadapsar, Pune" />
             <label>Salary (सैलरी)</label>
             <input name="salary" placeholder="e.g. Rs. 15,000 - Rs. 25,000" />
             <label>Contact WhatsApp (WhatsApp नंबर)</label>
             <input name="contact" value="917620814059" />
             <label>Job Details (काम की जानकारी)</label>
-            <textarea name="details" rows="3"></textarea>
+            <textarea name="details" rows="3" placeholder="e.g. Timing, weekly off, skills..."></textarea>
             <button class="submit" type="submit">Submit for Approval (मंजूरी के लिए भेजें)</button>
           </form>
           <div class="msg" id="postMsg"></div>
@@ -210,7 +218,16 @@
         return okCat && okQ;
       });
       if (!list.length) {
-        grid.innerHTML = '<div class="card">No jobs found. Click "All Jobs" above.</div>';
+        var safeQ = (q || "your city").replace(/'/g, "");
+        var waMsg = encodeURIComponent("Hi Talentioo, I am looking for a job in " + (q || "my city") + ". Please share upcoming openings.");
+        grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;">' +
+          '<div class="title">No suitable job in your city right now — leave your details, we will get back to you.</div>' +
+          '<p style="color:#5d4d68;font-size:14px;">इस शहर में अभी सही जॉब नहीं है — अपनी डिटेल्स छोड़ दें, हम संपर्क करेंगे।</p>' +
+          '<div class="actions" style="max-width:420px;margin:8px auto 0;">' +
+            '<button type="button" class="btn-plum" onclick="openApply(\'New Opening - ' + safeQ + '\')">Apply Form</button>' +
+            '<a class="btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/' + WA_DEFAULT + '?text=' + waMsg + '">WhatsApp Us</a>' +
+          '</div>' +
+        '</div>';
         return;
       }
       var html = "";
@@ -274,10 +291,27 @@
       });
     }
 
+    document.getElementById("cvFile").addEventListener("change", function () {
+      var f = this.files && this.files[0];
+      var note = document.getElementById("cvNote");
+      if (!f) {
+        note.textContent = "Optional — Upload Word document (.doc, .docx) or PDF (max 2 MB)";
+        return;
+      }
+      if (f.size > 2 * 1024 * 1024) {
+        note.textContent = "File is over 2 MB — please choose a smaller CV.";
+        this.value = "";
+        return;
+      }
+      note.textContent = "Selected Word/CV file: " + f.name;
+    });
+
     function submitApply(e) {
       e.preventDefault();
       var fd = new FormData(e.target);
       var exp = String(fd.get("experience") || "").trim();
+      var fileInput = document.getElementById("cvFile");
+      var cvFile = fileInput.files && fileInput.files[0];
       sendToSheet({
         type: "application",
         jobTitle: fd.get("jobTitle"),
@@ -287,9 +321,12 @@
         category: fd.get("category"),
         experience: exp || "Fresher / Open",
         email: fd.get("email"),
-        resumeLink: fd.get("resumeLink")
+        cvFileName: cvFile ? cvFile.name : "",
+        cvFileType: cvFile ? cvFile.type : "",
+        cvFileSize: cvFile ? cvFile.size : 0
       }, "applyMsg", "Thank you! Application submitted to Google Sheet.");
       e.target.reset();
+      document.getElementById("cvNote").textContent = "Optional — Upload Word document (.doc, .docx) or PDF (max 2 MB)";
     }
 
     function submitPost(e) {
