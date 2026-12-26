@@ -25,12 +25,56 @@
     main { padding: 24px 20px 44px; flex: 1; }
     .panel { display: none; }
     .panel.active { display: block; }
-    .cats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; background: #fff; padding: 12px; border-radius: 12px; border: 1px solid #e6dcc8; }
-    .cats button { background: #f4ecf7; color: #2c0b3a; border: 1px solid #d9cbe1; padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 13px; }
-    .cats button.active { background: #2c0b3a; color: #f6e08a; border-color: #d4af37; }
+
+    .collar-section { margin-bottom: 22px; }
+    .collar-heading { text-align: center; font-size: 18px; color: #1a0624; margin-bottom: 14px; font-weight: 700; }
+    .collar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .collar-card {
+      background: #fff;
+      border: 2px solid #e6dcc8;
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .collar-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(26,6,36,0.1); }
+    .collar-card .c-icon { font-size: 26px; margin-bottom: 6px; display: block; }
+    .collar-card .c-title { font-size: 18px; font-weight: 700; color: #1a0624; margin-bottom: 4px; }
+    .collar-card .c-hi { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .collar-card .c-desc { font-size: 12.5px; color: #5d4d68; line-height: 1.45; }
+
+    .collar-card.blue { border-color: #93c5fd; background: #eff6ff; }
+    .collar-card.blue .c-hi { color: #1d4ed8; }
+    .collar-card.blue.active { border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29,78,216,0.2); }
+
+    .collar-card.grey { border-color: #cbd5e1; background: #f8fafc; }
+    .collar-card.grey .c-hi { color: #334155; }
+    .collar-card.grey.active { border-color: #334155; box-shadow: 0 0 0 3px rgba(51,65,85,0.2); }
+
+    .collar-card.white { border-color: #6ee7b7; background: #ecfdf5; }
+    .collar-card.white .c-hi { color: #047857; }
+    .collar-card.white.active { border-color: #047857; box-shadow: 0 0 0 3px rgba(4,120,87,0.2); }
+
+    .all-row { display: flex; justify-content: center; margin-top: 12px; }
+    .all-btn {
+      background: #fff;
+      color: #2c0b3a;
+      border: 1.5px solid #d4af37;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .all-btn.active { background: #2c0b3a; color: #f6e08a; }
+
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
     .card { background: #fff; border: 1px solid #e6dcc8; border-top: 4px solid #d4af37; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
     .tag { display: inline-block; background: #f4ecf7; color: #2c0b3a; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; width: fit-content; }
+    .tag.blue { background: #dbeafe; color: #1e40af; }
+    .tag.grey { background: #e2e8f0; color: #1e293b; }
+    .tag.white { background: #d1fae5; color: #065f46; }
     .title { font-size: 18px; font-weight: 700; color: #1a0624; }
     .meta { background: #fcfaf5; padding: 10px 12px; border-radius: 8px; font-size: 14px; line-height: 1.65; }
     .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
@@ -74,9 +118,9 @@
   <section class="hero">
     <div class="wrap">
       <h1>Find the Right Job in Your City (अपने शहर में सही काम खोजें)</h1>
-      <p>Freshers, Office &amp; Sales, Customer Support, and Field Staff — All Experience Levels Welcome.</p>
+      <p>Blue Collar, Grey Collar &amp; White Collar Jobs — All Experience Levels Welcome.</p>
       <div class="search">
-        <input id="searchBox" type="text" placeholder="e.g. Field Sales / Pune / Telecaller..." oninput="filterJobs()" />
+        <input id="searchBox" type="text" placeholder="e.g. Field Sales / Pune / Telecaller / HR..." oninput="filterJobs()" />
         <button type="button" onclick="filterJobs()">Search (खोजें)</button>
       </div>
     </div>
@@ -85,12 +129,35 @@
   <main>
     <div class="wrap">
       <section id="jobsPanel" class="panel active">
-        <div class="cats" id="catBar">
-          <button class="active" type="button" onclick="setCat('all', this)">All Jobs (सभी जॉब्स)</button>
-          <button type="button" onclick="setCat('Freshers', this)">Freshers / Beginners (नए लोग)</button>
-          <button type="button" onclick="setCat('Office', this)">Office, Sales &amp; Support (ऑफ़िस और सेल्स)</button>
-          <button type="button" onclick="setCat('Field', this)">Field, Delivery &amp; Staff (फ़ील्ड और डिलीवरी)</button>
+        <div class="collar-section" id="catBar">
+          <div class="collar-heading">अपनी जॉब कैटेगरी चुनें (Choose Your Job Category)</div>
+          <div class="collar-grid">
+            <button class="collar-card blue" type="button" data-cat="Blue Collar" onclick="setCat('Blue Collar', this)">
+              <span class="c-icon">🔵</span>
+              <div class="c-title">Blue Collar Jobs</div>
+              <div class="c-hi">ब्लू कॉलर नौकरियाँ</div>
+              <div class="c-desc">Driver, Delivery Boy, Helper, Packer, Technician, Security Guard, Housekeeping</div>
+            </button>
+
+            <button class="collar-card grey" type="button" data-cat="Grey Collar" onclick="setCat('Grey Collar', this)">
+              <span class="c-icon">⚪</span>
+              <div class="c-title">Grey Collar Jobs</div>
+              <div class="c-hi">ग्रे कॉलर नौकरियाँ</div>
+              <div class="c-desc">Field Sales, Telecaller, Retail Staff, Receptionist, Data Entry, Customer Support</div>
+            </button>
+
+            <button class="collar-card white" type="button" data-cat="White Collar" onclick="setCat('White Collar', this)">
+              <span class="c-icon">🟢</span>
+              <div class="c-title">White Collar Jobs</div>
+              <div class="c-hi">व्हाइट कॉलर नौकरियाँ</div>
+              <div class="c-desc">HR, Accountant, Manager, Back Office Lead, IT / AI Roles, Corporate Admin</div>
+            </button>
+          </div>
+          <div class="all-row">
+            <button class="all-btn active" type="button" data-cat="all" onclick="setCat('all', this)">All Jobs देखें (सभी जॉब्स)</button>
+          </div>
         </div>
+
         <div class="grid" id="jobsGrid"></div>
       </section>
 
@@ -99,7 +166,7 @@
           <h2>Apply for a Job (नौकरी के लिए फ़ॉर्म भरें)</h2>
           <form id="applyForm" onsubmit="submitApply(event)">
             <label>Job Role (कौन सी जॉब?)</label>
-            <input name="jobTitle" id="applyRole" required placeholder="e.g. Field Sales / Telecaller / Back Office" />
+            <input name="jobTitle" id="applyRole" required placeholder="e.g. Field Sales / Telecaller / HR" />
             <label>Full Name (पूरा नाम)</label>
             <input name="name" required placeholder="e.g. Rahul Sharma" />
             <label>Phone / WhatsApp (मोबाइल नंबर)</label>
@@ -107,20 +174,21 @@
             <label>City (शहर)</label>
             <input name="city" required placeholder="e.g. Pune / Faridabad / Delhi / Jaipur" />
             <label>Job Category (काम की श्रेणी)</label>
-            <select name="category">
-              <option value="Open for Everyone">e.g. Open for Everyone</option>
-              <option value="Freshers / Beginners">e.g. Freshers / Beginners</option>
-              <option value="Office, Sales & Support">e.g. Office, Sales &amp; Support</option>
-              <option value="Field, Delivery & Staff">e.g. Field, Delivery &amp; Staff</option>
+            <select name="category" id="applyCategory">
+              <option value="Grey Collar">Grey Collar (Sales, Telecaller, Support, Retail)</option>
+              <option value="Blue Collar">Blue Collar (Driver, Delivery, Helper, Technician)</option>
+              <option value="White Collar">White Collar (HR, Accounts, Manager, IT / AI)</option>
             </select>
-            <div class="field-note">e.g. Field Sales / Telecaller / Freshers / Back Office</div>
+            <div class="field-note">अपनी सही कैटेगरी चुनें ताकि जल्दी कॉल आ सके।</div>
             <label>Experience (अनुभव — Optional)</label>
             <input name="experience" placeholder="e.g. Fresher / 1 year / 3 years" />
             <label>Email (Optional)</label>
             <input name="email" type="email" placeholder="e.g. name@example.com" />
-            <label>CV Upload (Optional — Word Document)</label>
+            <label>Referred By / Code (किसने रेफ़र किया — Optional)</label>
+            <input name="ref" id="refInput" placeholder="e.g. Friend name or Referral Code" />
+            <label>CV Upload (Optional — Word Document / PDF)</label>
             <div class="upload-row">
-              <button type="button" class="upload-link" onclick="document.getElementById('cvFile').click()">Upload Word CV (.doc / .docx)</button>
+              <button type="button" class="upload-link" onclick="document.getElementById('cvFile').click()">Upload Word CV (.doc / .docx / .pdf)</button>
               <input id="cvFile" name="cvFile" type="file" accept=".doc,.docx,.pdf" />
             </div>
             <div class="field-note" id="cvNote">Optional — Upload Word document (.doc, .docx) or PDF (max 2 MB)</div>
@@ -138,6 +206,12 @@
             <input name="company" required placeholder="e.g. Talentioo Partner" />
             <label>Job Title (जॉब का नाम)</label>
             <input name="title" required placeholder="e.g. Field Sales Executive" />
+            <label>Job Category (कैटेगरी चुनें)</label>
+            <select name="category" required>
+              <option value="Grey Collar">Grey Collar (Sales, Telecaller, Retail, Support)</option>
+              <option value="Blue Collar">Blue Collar (Driver, Delivery, Helper, Technician)</option>
+              <option value="White Collar">White Collar (HR, Accounts, Manager, IT / AI)</option>
+            </select>
             <label>City &amp; Area (शहर और इलाका)</label>
             <input name="location" required placeholder="e.g. Hadapsar, Pune" />
             <label>Salary (सैलरी)</label>
@@ -164,11 +238,36 @@
   <script>
     var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOuXphUprBDPRRZEIM65fnN3lySgxIpfBntPNjjqbD3ctWiOjioHb9BEdzlTwZ9bMSog/exec";
     var WA_DEFAULT = "917620814059";
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var refCode = params.get("ref");
+        if (refCode) {
+          localStorage.setItem("talentioo_ref", refCode.trim());
+        }
+        var savedRef = localStorage.getItem("talentioo_ref") || "";
+        var refEl = document.getElementById("refInput");
+        if (refEl && savedRef) {
+          refEl.value = savedRef;
+        }
+      } catch (err) {}
+    })();
+
     var DEFAULT_JOBS = [
-      { title: "Field Sales Executive (फ़ील्ड सेल्स)", company: "Talentioo Mandate", city: "Pune / Hadapsar", salary: "Rs. 18,000 - 28,000 + Incentives", cat: "Field", label: "Field, Delivery & Staff", wa: WA_DEFAULT, status: "Live" },
-      { title: "Telecaller / Inside Sales (टेलीकॉलर)", company: "Talentioo Mandate", city: "Faridabad / Delhi NCR", salary: "Rs. 14,000 - 22,000 + Bonus", cat: "Office", label: "Office, Sales & Support", wa: WA_DEFAULT, status: "Live" },
-      { title: "Back Office & Data Entry (बैक ऑफ़िस)", company: "Talentioo Mandate", city: "Pune (Work From Office)", salary: "Rs. 15,000 - 20,000", cat: "Freshers", label: "Freshers / Beginners", wa: WA_DEFAULT, status: "Live" },
-      { title: "Customer Support Executive (कस्टमर सपोर्ट)", company: "Talentioo Mandate", city: "Pan-India", salary: "Rs. 16,000 - 24,000", cat: "Office", label: "Office, Sales & Support", wa: WA_DEFAULT, status: "Live" }
+      { title: "Field Sales Executive (फ़ील्ड सेल्स)", company: "Talentioo Mandate", city: "Pune / Hadapsar", salary: "Rs. 18,000 - 28,000 + Incentives", cat: "Grey Collar", label: "Grey Collar", wa: WA_DEFAULT, status: "Live" },
+      { title: "Telecaller / Inside Sales (टेलीकॉलर)", company: "Talentioo Mandate", city: "Faridabad / Delhi NCR", salary: "Rs. 14,000 - 22,000 + Bonus", cat: "Grey Collar", label: "Grey Collar", wa: WA_DEFAULT, status: "Live" },
+      { title: "Delivery & Field Helper (डिलीवरी व हेल्पर)", company: "Talentioo Mandate", city: "Pune / Hadapsar", salary: "Rs. 15,000 - 20,000", cat: "Blue Collar", label: "Blue Collar", wa: WA_DEFAULT, status: "Live" },
+      { title: "HR & Back Office Executive (एचआर व एडमिन)", company: "Talentioo Mandate", city: "Pan-India", salary: "Rs. 20,000 - 30,000", cat: "White Collar", label: "White Collar", wa: WA_DEFAULT, status: "Live" }
     ];
     var JOBS = DEFAULT_JOBS.slice();
     var currentCat = "all";
@@ -182,16 +281,26 @@
       document.getElementById("btn-postPanel").className = id === "postPanel" ? "active" : "";
     }
 
-    function openApply(role) {
-      document.getElementById("applyRole").value = role;
+    function openApply(role, cat) {
+      document.getElementById("applyRole").value = role || "";
+      var sel = document.getElementById("applyCategory");
+      if (sel && (cat === "Blue Collar" || cat === "Grey Collar" || cat === "White Collar")) {
+        sel.value = cat;
+      }
+      var savedRef = "";
+      try { savedRef = localStorage.getItem("talentioo_ref") || ""; } catch (e) {}
+      var refEl = document.getElementById("refInput");
+      if (refEl && savedRef && !refEl.value) refEl.value = savedRef;
       showTab("applyPanel");
     }
 
     function setCat(cat, btn) {
       currentCat = cat;
-      var btns = document.getElementById("catBar").getElementsByTagName("button");
-      for (var i = 0; i < btns.length; i++) btns[i].className = "";
-      btn.className = "active";
+      var allButtons = document.querySelectorAll("#catBar button");
+      for (var i = 0; i < allButtons.length; i++) {
+        allButtons[i].classList.remove("active");
+      }
+      if (btn) btn.classList.add("active");
       filterJobs();
     }
 
@@ -202,10 +311,19 @@
 
     function mapCat(raw) {
       var s = String(raw || "").toLowerCase();
-      if (s.indexOf("fresh") !== -1 || s.indexOf("नए") !== -1) return "Freshers";
-      if (s.indexOf("field") !== -1 || s.indexOf("deliver") !== -1 || s.indexOf("फ़ील्ड") !== -1) return "Field";
-      if (s.indexOf("office") !== -1 || s.indexOf("sales") !== -1 || s.indexOf("support") !== -1 || s.indexOf("ऑफ़िस") !== -1) return "Office";
-      return "Office";
+      if (s.indexOf("blue") !== -1 || s.indexOf("ब्लू") !== -1 || s.indexOf("driver") !== -1 || s.indexOf("deliver") !== -1 || s.indexOf("helper") !== -1 || s.indexOf("technician") !== -1 || s.indexOf("guard") !== -1 || s.indexOf("packer") !== -1) {
+        return "Blue Collar";
+      }
+      if (s.indexOf("white") !== -1 || s.indexOf("व्हाइट") !== -1 || s.indexOf("hr") !== -1 || s.indexOf("account") !== -1 || s.indexOf("manager") !== -1 || s.indexOf("it") !== -1 || s.indexOf("ai") !== -1 || s.indexOf("admin") !== -1 || s.indexOf("developer") !== -1) {
+        return "White Collar";
+      }
+      return "Grey Collar";
+    }
+
+    function tagClass(cat) {
+      if (cat === "Blue Collar") return "tag blue";
+      if (cat === "White Collar") return "tag white";
+      return "tag grey";
     }
 
     function filterJobs() {
@@ -213,38 +331,45 @@
       var grid = document.getElementById("jobsGrid");
       var list = JOBS.filter(function (j) {
         var okCat = currentCat === "all" || j.cat === currentCat;
-        var hay = (j.title + " " + j.company + " " + j.city + " " + j.label).toLowerCase();
+        var hay = (j.title + " " + j.company + " " + j.city + " " + j.label + " " + j.cat).toLowerCase();
         var okQ = !q || hay.indexOf(q) !== -1;
         return okCat && okQ;
       });
       if (!list.length) {
-        var safeQ = (q || "your city").replace(/'/g, "");
-        var waMsg = encodeURIComponent("Hi Talentioo, I am looking for a job in " + (q || "my city") + ". Please share upcoming openings.");
-        grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;">' +
-          '<div class="title">No suitable job in your city right now — leave your details, we will get back to you.</div>' +
-          '<p style="color:#5d4d68;font-size:14px;">इस शहर में अभी सही जॉब नहीं है — अपनी डिटेल्स छोड़ दें, हम संपर्क करेंगे।</p>' +
-          '<div class="actions" style="max-width:420px;margin:8px auto 0;">' +
-            '<button type="button" class="btn-plum" onclick="openApply(\'New Opening - ' + safeQ + '\')">Apply Form</button>' +
-            '<a class="btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/' + WA_DEFAULT + '?text=' + waMsg + '">WhatsApp Us</a>' +
-          '</div>' +
-        '</div>';
+        var fallbackCat = currentCat === "all" ? "Grey Collar" : currentCat;
+        var fallbackRole = "New Opening - " + (q || currentCat || "your city");
+        var waMsg = encodeURIComponent("Hi Talentioo, I am looking for a " + (currentCat === "all" ? "" : currentCat + " ") + "job in " + (q || "my city") + ". Please share upcoming openings.");
+        grid.innerHTML =
+          '<div class="card" style="grid-column:1/-1;text-align:center;">' +
+            '<div class="title">No suitable job in this category/city right now — leave your details, we will get back to you.</div>' +
+            '<p style="color:#5d4d68;font-size:14px;">इस कैटेगरी या शहर में अभी सही जॉब नहीं है — अपनी डिटेल्स छोड़ दें, हम संपर्क करेंगे।</p>' +
+            '<div class="actions" style="max-width:420px;margin:8px auto 0;">' +
+              '<button type="button" class="btn-plum" data-role="' + escapeHtml(fallbackRole) + '" data-cat="' + escapeHtml(fallbackCat) + '" onclick="openApply(this.dataset.role, this.dataset.cat)">Apply Form</button>' +
+              '<a class="btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/' + WA_DEFAULT + '?text=' + waMsg + '">WhatsApp Us</a>' +
+            '</div>' +
+          '</div>';
         return;
       }
       var html = "";
       for (var i = 0; i < list.length; i++) {
         var j = list[i];
         var wa = cleanWa(j.wa || j.contact);
-        var txt = encodeURIComponent("Hi Talentioo, I want to apply for " + j.title + " (" + j.city + ")");
-        var safeTitle = String(j.title || "").replace(/'/g, "");
-        html += '<div class="card">' +
-          '<span class="tag">' + (j.label || j.category || "Open Jobs") + '</span>' +
-          '<div class="title">' + (j.title || "") + '</div>' +
-          '<div class="meta"><b>Company:</b> ' + (j.company || "Talentioo Mandate") + '<br><b>City:</b> ' + (j.city || j.location || "Pan-India") + '<br><b>Salary:</b> ' + (j.salary || "As per norms") + '</div>' +
-          '<div class="actions">' +
-            '<button type="button" class="btn-plum" onclick="openApply(\'' + safeTitle + '\')">Apply Form</button>' +
-            '<a class="btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/' + wa + '?text=' + txt + '">WhatsApp Apply</a>' +
-          '</div>' +
-        '</div>';
+        var title = j.title || "";
+        var company = j.company || "Talentioo Mandate";
+        var city = j.city || j.location || "Pan-India";
+        var salary = j.salary || "As per norms";
+        var cat = j.cat || "Grey Collar";
+        var txt = encodeURIComponent("Hi Talentioo, I want to apply for " + title + " (" + city + ")");
+        html +=
+          '<div class="card">' +
+            '<span class="' + tagClass(cat) + '">' + escapeHtml(cat) + '</span>' +
+            '<div class="title">' + escapeHtml(title) + '</div>' +
+            '<div class="meta"><b>Company:</b> ' + escapeHtml(company) + '<br><b>City:</b> ' + escapeHtml(city) + '<br><b>Salary:</b> ' + escapeHtml(salary) + '</div>' +
+            '<div class="actions">' +
+              '<button type="button" class="btn-plum" data-role="' + escapeHtml(title) + '" data-cat="' + escapeHtml(cat) + '" onclick="openApply(this.dataset.role, this.dataset.cat)">Apply Form</button>' +
+              '<a class="btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/' + wa + '?text=' + txt + '">WhatsApp Apply</a>' +
+            '</div>' +
+          '</div>';
       }
       grid.innerHTML = html;
     }
@@ -259,13 +384,14 @@
           var st = String(row.status || "").toLowerCase();
           return st === "approved" || st === "live";
         }).map(function (row) {
+          var mapped = mapCat(row.category);
           return {
             title: row.title || row.jobTitle || "",
             company: row.company || "Talentioo Mandate",
             city: row.location || row.city || "Pan-India",
             salary: row.salary || "As per norms",
-            cat: mapCat(row.category),
-            label: row.category || "Open Jobs",
+            cat: mapped,
+            label: row.category || mapped,
             wa: cleanWa(row.contact || row.whatsapp)
           };
         });
@@ -312,7 +438,11 @@
       var exp = String(fd.get("experience") || "").trim();
       var fileInput = document.getElementById("cvFile");
       var cvFile = fileInput.files && fileInput.files[0];
-      sendToSheet({
+      var refVal = String(fd.get("ref") || "").trim();
+      if (!refVal) {
+        try { refVal = localStorage.getItem("talentioo_ref") || ""; } catch (err) {}
+      }
+      var payload = {
         type: "application",
         jobTitle: fd.get("jobTitle"),
         name: fd.get("name"),
@@ -321,28 +451,32 @@
         category: fd.get("category"),
         experience: exp || "Fresher / Open",
         email: fd.get("email"),
+        ref: refVal,
         cvFileName: cvFile ? cvFile.name : "",
         cvFileType: cvFile ? cvFile.type : "",
         cvFileSize: cvFile ? cvFile.size : 0
-      }, "applyMsg", "Thank you! Application submitted to Google Sheet.");
+      };
       e.target.reset();
       document.getElementById("cvNote").textContent = "Optional — Upload Word document (.doc, .docx) or PDF (max 2 MB)";
+      sendToSheet(payload, "applyMsg", "Thank you! Application submitted to Google Sheet.");
     }
 
     function submitPost(e) {
       e.preventDefault();
       var fd = new FormData(e.target);
-      sendToSheet({
+      var payload = {
         type: "job",
         status: "Pending",
         company: fd.get("company"),
         title: fd.get("title"),
+        category: fd.get("category"),
         location: fd.get("location"),
         salary: fd.get("salary"),
         contact: cleanWa(fd.get("contact")),
         details: fd.get("details")
-      }, "postMsg", "Thank you! Job submitted as Pending in Google Sheet.");
+      };
       e.target.reset();
+      sendToSheet(payload, "postMsg", "Thank you! Job submitted as Pending in Google Sheet.");
     }
   </script>
 </body>
